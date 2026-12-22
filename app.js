@@ -1,5 +1,6 @@
 require("dotenv").config();
 const express = require("express");
+const cors = require("cors");
 const mongoose = require("mongoose");
 const connectDB = require("./db");
 const Toy = require("./models/Toy");
@@ -8,6 +9,7 @@ const Supplier = require("./models/Supplier");
 const app = express();
 const NPM = "2428240164";
 const FIELDS = ["nama", "kategoriUsia", "harga", "stok", "supplier", "ulasan", "createdAt", "updatedAt"];
+app.use(cors());
 app.use(express.json());
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
